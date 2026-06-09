@@ -1,0 +1,31 @@
+[project]
+name = "patch-runner"
+version = "0.1.0"
+description = "Maintainer-grade orchestration for autonomous issue solving"
+authors = [
+    {name = "Gemini CLI", email = "gemini-cli@google.com"}
+]
+dependencies = [
+    "fastapi>=0.100.0",
+    "uvicorn>=0.23.0",
+    "pygithub>=1.59.0",
+    "docker>=6.1.0",
+    "pydantic>=2.0.0",
+    "sqlalchemy>=2.0.0",
+    "click>=8.1.0",
+    "python-dotenv>=1.0.0",
+    "langgraph>=0.0.10"
+]
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+patchrunner = "patchrunner.cli.main:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build-meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
